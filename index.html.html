@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 25px;
+            width: 300px;
+            box-shadow: 0 10px 30px #0002;
+            animation: appear 1.5s;
+        }
+
+        h1 {
+            color: #ff4081;
+        }
+
+        .cake {
+            font-size: 90px;
+            margin: 20px;
+        }
+
+        p {
+            color: #555;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        button {
+            background: #ff4081;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e91e63;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 25px;
+            animation: fly 4s linear infinite;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>🎉 Happy Birthday! 🎉</h1>
+
+        <div class="cake">🎂</div>
+
+        <h2>Chúc mừng sinh nhật!</h2>
+
+        <p>
+            Chúc mthuu tuổi mới thật nhiều niềm vui,
+            luôn hạnh phúc, xinh đẹp và thành công.Đặc biệt
+            năm nay thi tốt đỗ nv1 nha!! Mong mọi điều tốt đẹp sẽ đến với em😊
+        </p>
+
+        <button onclick="birthday()">
+            Nhấn vào đây 🎁
+        </button>
+    </div>
+
+    <script>
+        function birthday() {
+            document.getElementById("myPopup").style.display = "flex";
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "❤️";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 500);
+    </script>
+
+    <div id="myPopup" style="
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.45);
+justify-content:center;
+align-items:center;
+z-index:99999;
+padding:20px;">
+
+        <div style="
+  background:#fff8f5;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  width:100%;
+  max-width:350px;">
+
+            <h2 style="color:#e56b91;">Phạm Đạt </h2>
+
+            <p>Anh xin lỗi, anh vẫn luôn đợi em,hì 😊</p>
+
+            <button onclick="document.getElementById('myPopup').style.display='none'">
+                OK
+            </button>
+
+        </div>
+    </div>
+</body>
+
+</html>
